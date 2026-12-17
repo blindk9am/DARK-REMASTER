@@ -1,0 +1,8 @@
+{
+	"SourceFiles": [
+		"C:\\Users\\blind\\Downloads\\DARK_REMASTER_UE5_Prototype_Source\\DARK_REMASTER_UE5\\Source\\DarkRemaster\\DarkRemaster.Build.cs",
+		"C:\\Users\\blind\\Downloads\\DARK_REMASTER_UE5_Prototype_Source\\DARK_REMASTER_UE5\\Source\\DarkRemaster.Target.cs",
+		"C:\\Users\\blind\\Downloads\\DARK_REMASTER_UE5_Prototype_Source\\DARK_REMASTER_UE5\\Source\\DarkRemasterEditor.Target.cs"
+	],
+	"EngineVersion": "5.9.0"
+}
