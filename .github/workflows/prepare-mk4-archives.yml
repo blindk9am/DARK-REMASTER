@@ -1,0 +1,53 @@
+
+name: Prepare MK4 technical archives
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract technical archives
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          out = Path("mk4-extracted")
+          out.mkdir()
+
+          archives = [
+              "MK4_Rig_Assembly_v0.2 (1).zip",
+              "MK4_Tanya_Sonya_Technical_Stage_v0.1.zip",
+          ]
+
+          for name in archives:
+              target = out / Path(name).stem
+              target.mkdir()
+
+              with ZipFile(name) as z:
+                  for member in z.infolist():
+                      p = Path(member.filename)
+                      if p.is_absolute() or ".." in p.parts:
+                          raise SystemExit(
+                              f"Unsafe archive path: {member.filename}"
+                          )
+                  z.extractall(target)
+
+              print(f"Extracted {name}: {len(z.infolist())} entries")
+          PY
+
+      - name: Upload extracted files
+        uses: actions/upload-artifact@v4
+        with:
+          name: mk4-technical-files
+          path: mk4-extracted/
+          retention-days: 1
+          if-no-files-found: error
