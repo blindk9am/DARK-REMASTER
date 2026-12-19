@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "DARK REMASTER - MK4-inspired two-fighter playable prototype",
+  "Modules": [
+    { "Name": "DarkRemaster", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
